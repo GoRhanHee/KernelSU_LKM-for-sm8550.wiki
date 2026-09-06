@@ -83,7 +83,7 @@ The build can take a while. You only need to run it again if there is no success
 
 The workflow automatically downloads the newest successful LKM build, extracts `init_boot`, builds the matching userspace patcher, injects the module, and repacks the image.
 
-## 4. Download and verify the result
+## 4. Download the result
 
 1. Open the completed workflow run.
 2. Scroll to **Artifacts** at the bottom of the summary page.
@@ -96,23 +96,8 @@ It contains:
 | --- | --- |
 | `init_boot.img` | A custom recovery that supports flashing raw images to the `init_boot` partition |
 | `init_boot.tar` | Samsung Odin; select this file in the **AP** slot |
-| `SHA256SUMS` | Checksums for verifying both output files |
 
 Artifacts are retained for 30 days. If an artifact has expired, run the workflow again.
-
-On Linux or macOS, verify the files from inside the extracted folder:
-
-```bash
-sha256sum -c SHA256SUMS
-```
-
-On Windows PowerShell, display a file's checksum with:
-
-```powershell
-Get-FileHash .\init_boot.img -Algorithm SHA256
-```
-
-Compare it with the matching value in `SHA256SUMS`.
 
 ## 5. Flash the patched `init_boot`
 
@@ -199,6 +184,5 @@ Before pressing **Start** in Odin or confirming the flash in custom recovery, ch
 - [ ] The image is from my exact device and current firmware build.
 - [ ] My stock file is a genuine `init_boot` image, not a renamed partition image.
 - [ ] I downloaded the intended KernelSU variant.
-- [ ] I verified the checksum.
 - [ ] I saved the original `init_boot` image or complete stock firmware.
 - [ ] I know how to enter Download Mode or custom recovery and restore the stock image.
